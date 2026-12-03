@@ -1,0 +1,25 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        User::updateOrCreate(
+            ['email' => 'admin@uccit.edu.jm'],
+            [
+                'name' => 'IT Portal Admin',
+                'password' => Hash::make('AdminPass123!'),
+            ]
+        );
+
+        $this->call([
+            CourseSeeder::class,
+        ]);
+    }
+}
